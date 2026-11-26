@@ -13,7 +13,7 @@ services:
     env_file:
       - .env
     ports:
-      - '2283:2283'
+      - '127.0.0.1:2283:2283'
     depends_on:
       - redis
       - database
@@ -29,6 +29,8 @@ services:
     # extends: # uncomment this section for hardware acceleration - see https://docs.immich.app/features/ml-hardware-acceleration
     #   file: hwaccel.ml.yml
     #   service: cpu # set to one of [armnn, cuda, rocm, openvino, openvino-wsl, rknn] for accelerated inference - use the `-wsl` version for WSL2 where applicable
+    environment:
+      MACHINE_LEARNING_MODEL_REVISION: v2
     volumes:
       - model-cache:/cache
     env_file:
@@ -39,9 +41,9 @@ services:
 
   redis:
     container_name: immich_redis
-    image: docker.io/valkey/valkey:9@sha256:3b55fbaa0cd93cf0d9d961f405e4dfcc70efe325e2d84da207a0a8e6d8fde4f9
+    image: docker.io/valkey/valkey:9@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd
     healthcheck:
-      test: redis-cli ping || exit 1
+      test: redis-cli ping | grep -q PONG || exit 1
     restart: always
 
   database:
