@@ -1,0 +1,14 @@
+services:
+  vaultwarden:
+    container_name: vaultwarden
+    image: vaultwarden/server:${VAULTWARDEN_VERSION:-latest}
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TZ: ${TIMEZONE:-Europe/Skopje}
+    volumes:
+      - ./data:/data
+    # Only reachable from this machine; Caddy (host network) proxies it.
+    ports:
+      - "127.0.0.1:8222:80"
