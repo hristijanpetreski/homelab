@@ -1,0 +1,15 @@
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: "ghcr.io/home-assistant/home-assistant:stable"
+
+    volumes:
+      - ${CONFIG_PATH}:/config
+      - /run/dbus:/run/dbus:ro
+
+    restart: unless-stopped
+    stop_grace_period: 60s
+    network_mode: host
+
+    environment:
+      TZ: ${TIMEZONE}
