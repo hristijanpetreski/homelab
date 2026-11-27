@@ -12,8 +12,10 @@ services:
       - /etc/localtime:/etc/localtime:ro
     env_file:
       - .env
-    ports:
-      - '127.0.0.1:2283:2283'
+    # No published ports: Caddy reaches it over the proxy network.
+    networks:
+      - default
+      - proxy
     depends_on:
       - redis
       - database
@@ -62,6 +64,10 @@ services:
     restart: always
     healthcheck:
       disable: false
+
+networks:
+  proxy:
+    external: true
 
 volumes:
   model-cache:

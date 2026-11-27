@@ -5,20 +5,20 @@
 
 vw.{$LAB_DOMAIN} {
 	tls internal
-	reverse_proxy 127.0.0.1:8222
+	reverse_proxy vaultwarden:80
 }
 
 ha.{$LAB_DOMAIN} {
 	tls internal
-	reverse_proxy 127.0.0.1:8123
+	reverse_proxy 172.30.0.1:8123 # host-network service, reached via the proxy network gateway
 }
 
 immich.{$LAB_DOMAIN} {
 	tls internal
-	reverse_proxy 127.0.0.1:2283
+	reverse_proxy immich_server:2283
 }
 
 jellyfin.{$LAB_DOMAIN} {
 	tls internal
-	reverse_proxy 127.0.0.1:8096
+	reverse_proxy jellyfin:8096
 }

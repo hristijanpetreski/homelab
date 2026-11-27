@@ -3,7 +3,10 @@ services:
     container_name: caddy
     image: caddy:2
     restart: unless-stopped
-    network_mode: host
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
     environment:
       TZ: ${TIMEZONE:-Europe/Skopje}
       LAB_DOMAIN: ${LAB_DOMAIN:?set LAB_DOMAIN in .env}
@@ -12,6 +15,12 @@ services:
       - ./certs:/certs:ro
       - caddy_data:/data
       - caddy_config:/config
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true # created by `make network`
 
 volumes:
   caddy_data:

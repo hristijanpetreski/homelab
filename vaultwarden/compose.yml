@@ -9,6 +9,10 @@ services:
       TZ: ${TIMEZONE:-Europe/Skopje}
     volumes:
       - ./data:/data
-    # Only reachable from this machine; Caddy (host network) proxies it.
-    ports:
-      - "127.0.0.1:8222:80"
+    # No published ports: only reachable through Caddy on the proxy network.
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
